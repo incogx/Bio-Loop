@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bio-loop</title>
+</head>
+<body>
+    <!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BioLoop: A Circular Economy for Sustainable Agriculture</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #FDFBF8;
+            color: #4A4A4A;
+        }
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 500px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 300px;
+            max-height: 40vh;
+        }
+        .nav-link {
+            transition: color 0.3s;
+        }
+        .nav-link:hover {
+            color: #2E7D32;
+        }
+        .active-nav {
+            color: #2E7D32;
+            font-weight: 600;
+        }
+        .diagram-node {
+            transition: all 0.3s ease-in-out;
+            cursor: pointer;
+        }
+        .diagram-node:hover, .diagram-node.active {
+            transform: scale(1.05);
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+            border-color: #2E7D32;
+        }
+        .diagram-arrow {
+            font-size: 2rem;
+            color: #8D8D8D;
+        }
+    </style>
+</head>
+<body class="antialiased">
+    <!-- Chosen Palette: Earthy Harmony -->
+    <!-- Application Structure Plan: A thematic, single-page application with a fixed top navigation bar for easy access to key sections: The Problem, Our Model, Products, Technology, and Join Us. This non-linear structure enhances usability by allowing users to explore content in any order. The flow is designed to be intuitive, starting with a broad problem statement and progressively detailing the solution, products, and technology, culminating in a clear call to action. This is more engaging than a simple linear text document. -->
+    <!-- Visualization & Content Choices: 
+        - Problem Section: Goal: Inform. Method: Three distinct problem areas (Pollution, Poverty, Plastic) are presented in interactive cards with icons for quick recognition. Interaction: Hover effects provide visual feedback. Justification: Breaks down a complex problem into digestible, visually separated parts.
+        - Solution Section: Goal: Organize/Explain Process. Method: An interactive flowchart built with HTML/CSS and JS. Interaction: Clicking on each node (e.g., 'Waste Collection', 'BSFL') reveals a detailed explanation. Justification: Visually explains the circular process far more effectively than a text list, promoting user engagement and understanding.
+        - Products Section: Goal: Compare/Inform. Method: A grid of product cards and a Chart.js bar chart for revenue streams. Interaction: Cards have hover effects, and the chart is inherently visual. Justification: The grid allows for easy comparison of products, while the chart provides a quick visual summary of the business model's viability.
+        - Technology Section: Goal: Inform. Method: A side-by-side visual comparison of the IoT chamber and the mobile app UI. Interaction: Simple hover effects. Justification: Clearly communicates the tech backbone of the project in a visually appealing format.
+        - No SVG/Mermaid used. All visuals are created with HTML/CSS or Chart.js Canvas. -->
+    <!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+
+    <header class="bg-white/80 backdrop-blur-lg fixed top-0 left-0 right-0 z-50 shadow-sm">
+        <div class="container mx-auto px-6 py-4 flex justify-between items-center">
+            <h1 class="text-2xl font-bold text-gray-800">BioLoop</h1>
+            <nav class="hidden md:flex space-x-8">
+                <a href="#problem" class="nav-link text-gray-600">The Problem</a>
+                <a href="#solution" class="nav-link text-gray-600">Our Model</a>
+                <a href="#products" class="nav-link text-gray-600">Our Products</a>
+                <a href="#tech" class="nav-link text-gray-600">The Technology</a>
+                <a href="#cta" class="nav-link text-gray-600">Join Us</a>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <section id="hero" class="pt-32 pb-20 bg-green-50/50">
+            <div class="container mx-auto px-6 text-center">
+                <h2 class="text-4xl md:text-5xl font-bold text-gray-800 mb-4">From Waste to Wealth.</h2>
+                <p class="text-lg md:text-xl text-gray-600 max-w-3xl mx-auto">BioLoop is creating a circular economy that tackles pollution, alleviates farmer poverty, and builds a sustainable future for agriculture.</p>
+            </div>
+        </section>
+
+        <section id="problem" class="py-20">
+            <div class="container mx-auto px-6">
+                <div class="text-center mb-12">
+                    <h3 class="text-3xl font-bold text-gray-800">A Vicious Cycle We're Here to Break</h3>
+                    <p class="text-gray-600 mt-2 max-w-2xl mx-auto">Three interconnected crises demand an innovative solution. This is where our story begins.</p>
+                </div>
+                <div class="grid md:grid-cols-3 gap-8">
+                    <div class="bg-white p-8 rounded-lg shadow-md text-center">
+                        <div class="text-4xl mb-4">💨</div>
+                        <h4 class="text-xl font-semibold text-gray-800 mb-2">Air Pollution</h4>
+                        <p class="text-gray-600">The widespread practice of burning agricultural waste releases immense amounts of harmful pollutants, degrading air quality for entire communities.</p>
+                    </div>
+                    <div class="bg-white p-8 rounded-lg shadow-md text-center">
+                        <div class="text-4xl mb-4">🧑‍🌾</div>
+                        <h4 class="text-xl font-semibold text-gray-800 mb-2">Farmer Poverty</h4>
+                        <p class="text-gray-600">Lacking reliable secondary income streams, many farmers remain trapped in a cycle of economic instability, vulnerable to market shifts and climate change.</p>
+                    </div>
+                    <div class="bg-white p-8 rounded-lg shadow-md text-center">
+                        <div class="text-4xl mb-4">♻️</div>
+                        <h4 class="text-xl font-semibold text-gray-800 mb-2">Plastic Waste</h4>
+                        <p class="text-gray-600">Our reliance on non-biodegradable plastics for packaging and single-use items has created a global pollution crisis that chokes our land and oceans.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="solution" class="py-20 bg-gray-50">
+            <div class="container mx-auto px-6">
+                <div class="text-center mb-12">
+                    <h3 class="text-3xl font-bold text-gray-800">Our Model: A Circular Solution</h3>
+                    <p class="text-gray-600 mt-2 max-w-2xl mx-auto">We transform agricultural waste into a cycle of value. Click on each step to see how it works.</p>
+                </div>
+                <div class="flex flex-col md:flex-row items-center justify-center gap-4 md:gap-8 mb-8">
+                    <div id="node-waste" class="diagram-node bg-white p-6 rounded-lg border-2 border-gray-200 w-full md:w-48 text-center">
+                        <div class="text-3xl mb-2">🌿</div>
+                        <h5 class="font-semibold">Waste Collection</h5>
+                    </div>
+                    <div class="diagram-arrow transform md:-rotate-0 rotate-90">→</div>
+                    <div class="flex flex-col gap-4">
+                        <div id="node-bsfl" class="diagram-node bg-white p-6 rounded-lg border-2 border-gray-200 w-full md:w-48 text-center">
+                            <div class="text-3xl mb-2">🐛</div>
+                            <h5 class="font-semibold">BSF Larvae</h5>
+                        </div>
+                         <div id="node-mushrooms" class="diagram-node bg-white p-6 rounded-lg border-2 border-gray-200 w-full md:w-48 text-center">
+                            <div class="text-3xl mb-2">🍄</div>
+                            <h5 class="font-semibold">Oyster Mushrooms</h5>
+                        </div>
+                    </div>
+                     <div class="diagram-arrow transform md:-rotate-0 rotate-90">→</div>
+                    <div id="node-products" class="diagram-node bg-white p-6 rounded-lg border-2 border-gray-200 w-full md:w-48 text-center">
+                        <div class="text-3xl mb-2">📦</div>
+                        <h5 class="font-semibold">Valuable Products</h5>
+                    </div>
+                </div>
+                <div id="diagram-details" class="mt-8 bg-white p-8 rounded-lg shadow-inner min-h-[150px] flex items-center justify-center">
+                    <p class="text-gray-700 text-lg text-center">Click a step above to learn more.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="products" class="py-20">
+            <div class="container mx-auto px-6">
+                <div class="text-center mb-12">
+                    <h3 class="text-3xl font-bold text-gray-800">Our Products: A Triple Bottom Line</h3>
+                    <p class="text-gray-600 mt-2 max-w-2xl mx-auto">Our circular model generates multiple revenue streams while benefiting people, the planet, and creating profit.</p>
+                </div>
+                <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-8 mb-16">
+                    <div class="bg-white p-6 rounded-lg shadow-md hover:shadow-xl transition-shadow">
+                        <h4 class="font-bold text-lg text-green-800">Animal Feed</h4>
+                        <p class="text-gray-600 mt-2">High-protein, sustainable animal feed from Black Soldier Fly Larvae.</p>
+                    </div>
+                    <div class="bg-white p-6 rounded-lg shadow-md hover:shadow-xl transition-shadow">
+                        <h4 class="font-bold text-lg text-green-800">Gourmet Mushrooms</h4>
+                        <p class="text-gray-600 mt-2">Fresh, locally grown oyster mushrooms for restaurants and consumers.</p>
+                    </div>
+                    <div class="bg-white p-6 rounded-lg shadow-md hover:shadow-xl transition-shadow">
+                        <h4 class="font-bold text-lg text-green-800">Organic Fertilizer</h4>
+                        <p class="text-gray-600 mt-2">Nutrient-rich frass from BSFL that restores and enriches soil health.</p>
+                    </div>
+                    <div class="bg-white p-6 rounded-lg shadow-md hover:shadow-xl transition-shadow">
+                        <h4 class="font-bold text-lg text-green-800">Bioplastics</h4>
+                        <p class="text-gray-600 mt-2">Biodegradable materials for packaging, seedling pots, and more.</p>
+                    </div>
+                </div>
+                <div class="bg-white p-8 rounded-lg shadow-lg">
+                     <h4 class="text-2xl font-bold text-gray-800 text-center mb-6">Illustrative Revenue Streams</h4>
+                    <div class="chart-container">
+                        <canvas id="revenueChart"></canvas>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="tech" class="py-20 bg-gray-50">
+            <div class="container mx-auto px-6">
+                <div class="text-center mb-12">
+                    <h3 class="text-3xl font-bold text-gray-800">Smart, Scalable Technology</h3>
+                    <p class="text-gray-600 mt-2 max-w-2xl mx-auto">Our process is powered by data-driven technology for optimal efficiency and control.</p>
+                </div>
+                <div class="grid md:grid-cols-2 gap-8 items-center">
+                    <div class="bg-white p-8 rounded-lg shadow-md">
+                        <h4 class="text-xl font-semibold text-gray-800 mb-4">IoT-Enabled Chambers</h4>
+                        <p class="text-gray-600">Custom-built, environment-controlled chambers use a network of sensors to create the perfect growing conditions for both BSFL and mushrooms. This ensures high yields and consistent quality.</p>
+                    </div>
+                    <div class="bg-white p-8 rounded-lg shadow-md">
+                        <h4 class="text-xl font-semibold text-gray-800 mb-4">Mobile Monitoring App</h4>
+                        <p class="text-gray-600">A dedicated mobile application allows our team and partner farmers to monitor chamber conditions in real-time, receive alerts, and track inputs, putting data-driven control right at their fingertips.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <section id="cta" class="py-20">
+            <div class="container mx-auto px-6 text-center">
+                <h3 class="text-3xl font-bold text-gray-800">Join Us in Building a Greener Future</h3>
+                <p class="text-gray-600 mt-2 mb-8 max-w-2xl mx-auto">We are seeking partners, investors, and supporters to help us scale our impact. The journey is just beginning, and you can be a part of it.</p>
+                <div class="flex flex-wrap justify-center gap-4">
+                    <a href="#" class="bg-green-600 text-white font-bold py-3 px-6 rounded-lg hover:bg-green-700 transition-colors">Seek Funding</a>
+                    <a href="#" class="bg-gray-200 text-gray-800 font-bold py-3 px-6 rounded-lg hover:bg-gray-300 transition-colors">Become a Partner</a>
+                    <a href="#" class="bg-gray-200 text-gray-800 font-bold py-3 px-6 rounded-lg hover:bg-gray-300 transition-colors">Invest in BioLoop</a>
+                </div>
+                 <div class="mt-12">
+                    <p class="text-gray-700 font-semibold">Current Status:</p>
+                    <p class="text-gray-600 max-w-2xl mx-auto">Working prototypes are active, our first bioplastic batch is under testing, and we are ready to launch pilot programs with local farmers.</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="bg-gray-800 text-white py-8">
+        <div class="container mx-auto px-6 text-center">
+            <p>&copy; 2025 BioLoop. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const diagramDetails = {
+                'node-waste': {
+                    title: 'Step 1: Waste Collection',
+                    text: 'We partner with local farmers and pay them for their agricultural waste—both soft (food scraps) and hard (straw, sawdust). This provides them with a vital secondary income stream and prevents harmful crop burning.'
+                },
+                'node-bsfl': {
+                    title: 'Step 2a: Soft Waste Stream',
+                    text: 'Soft agricultural waste is used as the perfect feed to raise Black Soldier Fly Larvae (BSFL). These larvae are incredibly efficient at converting organic matter into protein-rich biomass.'
+                },
+                'node-mushrooms': {
+                    title: 'Step 2b: Hard Waste Stream',
+                    text: 'Hard agricultural waste becomes the substrate for cultivating gourmet oyster mushrooms. This process turns low-value residue into a high-value food product.'
+                },
+                'node-products': {
+                    title: 'Step 3: Creating Value',
+                    text: 'The BSFL are processed into animal feed, their frass (waste) becomes organic fertilizer, the mushrooms are sold as food, and the combined residue is used to create our innovative bioplastic.'
+                }
+            };
+
+            const diagramNodes = document.querySelectorAll('.diagram-node');
+            const detailsContainer = document.getElementById('diagram-details');
+
+            diagramNodes.forEach(node => {
+                node.addEventListener('click', () => {
+                    diagramNodes.forEach(n => n.classList.remove('active'));
+                    node.classList.add('active');
+                    
+                    const detail = diagramDetails[node.id];
+                    detailsContainer.innerHTML = `
+                        <div class="text-left">
+                            <h4 class="font-bold text-xl mb-2 text-gray-800">${detail.title}</h4>
+                            <p class="text-gray-700">${detail.text}</p>
+                        </div>
+                    `;
+                });
+            });
+
+            const ctx = document.getElementById('revenueChart').getContext('2d');
+            const revenueChart = new Chart(ctx, {
+                type: 'bar',
+                data: {
+                    labels: ['Animal Feed', 'Gourmet Mushrooms', 'Organic Fertilizer', 'Bioplastics'],
+                    datasets: [{
+                        label: 'Potential Revenue Share (%)',
+                        data: [40, 30, 15, 15],
+                        backgroundColor: [
+                            'rgba(75, 192, 192, 0.6)',
+                            'rgba(153, 102, 255, 0.6)',
+                            'rgba(255, 159, 64, 0.6)',
+                            'rgba(54, 162, 235, 0.6)'
+                        ],
+                        borderColor: [
+                            'rgba(75, 192, 192, 1)',
+                            'rgba(153, 102, 255, 1)',
+                            'rgba(255, 159, 64, 1)',
+                            'rgba(54, 162, 235, 1)'
+                        ],
+                        borderWidth: 1
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            display: false
+                        },
+                        tooltip: {
+                            callbacks: {
+                                label: function(context) {
+                                    return ` ${context.dataset.label}: ${context.raw}%`;
+                                }
+                            }
+                        }
+                    },
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            title: {
+                                display: true,
+                                text: 'Percentage of Revenue'
+                            }
+                        }
+                    }
+                }
+            });
+
+            const sections = document.querySelectorAll('section');
+            const navLinks = document.querySelectorAll('.nav-link');
+
+            window.addEventListener('scroll', () => {
+                let current = '';
+                sections.forEach(section => {
+                    const sectionTop = section.offsetTop;
+                    if (pageYOffset >= sectionTop - 60) {
+                        current = section.getAttribute('id');
+                    }
+                });
+
+                navLinks.forEach(link => {
+                    link.classList.remove('active-nav');
+                    if (link.getAttribute('href').includes(current)) {
+                        link.classList.add('active-nav');
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>
+
+</body>
+</html>
